@@ -1,0 +1,40 @@
+# Simulation builds, waveforms, and test artifacts
+sim_build*/
+tb/sim_build*/
+*.vcd
+*.fst
+*.ghw
+*.vvp
+results.xml
+cocotb_results.xml
+
+# OpenLane2 ASIC PnR run outputs (keep openlane/config_*.json tracked)
+openlane/runs/
+openlane/*/runs/
+
+# Python caches and virtual environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+hw-env/
+
+# Compiled C / Verilator / Yosys intermediates
+*.o
+*.so
+*.a
+*.blif
+*.dot
+
+# Temporary and large logs (synth/reports/summary.txt stays tracked)
+*.log
+synth/reports/*.log
+*.tmp
+*.bak
+
+# OS and IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,23 @@
+=== iCE40 FPGA Resource & Pre-Route Logic Timing (Yosys synth_ice40 -abc9) ===
+Design         |    LUT4 |  CARRY |    DFF | BRAM4K | Delay(ns) | Fmax(MHz)
+--------------------------------------------------------------------------
+pe             |     392 |     26 |     48 |      0 |      7.14 |     140.0
+requant        |   2,534 |    470 |    512 |      0 |     11.20 |      89.3
+controller_4   |     844 |    438 |    762 |      0 |      5.37 |     186.4
+array_4x4      |   6,147 |    421 |    704 |      0 |      7.74 |     129.2
+array_8x8      |  24,826 |  1,690 |  2,944 |      0 |      8.35 |     119.8
+top_4x4        |  15,125 |  2,054 |  4,627 |     17 |     11.21 |      89.2
+top_8x8        |  31,845 |  2,636 |  6,548 |     24 |     12.91 |      77.5
+
+=== Generic 2-Input CMOS Gate Synthesis (Yosys abc -g cmos2, compute/control) ===
+Design         | CMOS Cells |    DFFs | Comb Gates | Logic Depth
+-----------------------------------------------------------------
+pe             |      2,528 |      16 |      2,512 |          71
+requant        |     13,030 |     506 |     12,524 |         117
+controller_4   |      4,046 |     762 |      3,284 |          27
+array_4x4      |     39,114 |     192 |     38,906 |          71
+array_8x8      |    156,127 |   2,944 |    153,119 |          73
+
+=== Area Breakdown: Array Compute vs. Buffers + Controller + Requant (iCE40 LUT4 / DFF / BRAM) ===
+  4x4: Array = 6,147 LUT4, 704 DFF | System Overhead (Buf+Ctrl+Requant) = 8,978 LUT4, 3,923 DFF, 17 BRAM4K | Total = 15,125 LUT4, 4,627 DFF, 17 BRAM4K
+  8x8: Array = 24,826 LUT4, 2,944 DFF | System Overhead (Buf+Ctrl+Requant) = 7,019 LUT4, 3,604 DFF, 24 BRAM4K | Total = 31,845 LUT4, 6,548 DFF, 24 BRAM4K

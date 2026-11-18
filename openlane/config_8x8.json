@@ -1,0 +1,26 @@
+{
+  "DESIGN_NAME": "top",
+  "VERILOG_FILES": [
+    "dir::../rtl/sram_dp.v",
+    "dir::../rtl/skid_buf.v",
+    "dir::../rtl/pe.v",
+    "dir::../rtl/array.v",
+    "dir::../rtl/epilogue_tables.v",
+    "dir::../rtl/requant.v",
+    "dir::../rtl/buffers.v",
+    "dir::../rtl/controller.v",
+    "dir::../rtl/top.v"
+  ],
+  "VERILOG_DEFINES": ["SYNTHESIS_ASIC"],
+  "SYNTH_PARAMETERS": ["N_ARR=8", "MAX_K=256", "BW_BYTES_PER_CYCLE=8"],
+  "CLOCK_PORT": "clk",
+  "CLOCK_PERIOD": 10.0,
+  "PNR_SDC_FILE": "dir::../synth/constraints.sdc",
+  "SIGNOFF_SDC_FILE": "dir::../synth/constraints.sdc",
+  "FP_CORE_UTIL": 45,
+  "PL_TARGET_DENSITY": 0.50,
+  "FP_PDN_VOFFSET": 16.32,
+  "FP_PDN_VPITCH": 153.6,
+  "FP_PDN_HOFFSET": 16.65,
+  "FP_PDN_HPITCH": 153.18
+}

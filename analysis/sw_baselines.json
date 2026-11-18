@@ -1,0 +1,28 @@
+{
+  "source": "D:\\vulkan-llm-decode\\README.md & PROJECT_STATUS.md (Intel UHD Graphics Xe-LP, Vulkan 1.4)",
+  "dram_roofline_gbps": 18.44,
+  "gemv_dram_ceiling_gbps": 16.28,
+  "baselines": [
+    {
+      "name": "Vulkan INT8 GEMV (4096x4096, M=1)",
+      "ai_ops_per_byte": 2.0,
+      "achieved_gops": 25.89,
+      "achieved_gbps": 12.96,
+      "latency_ms": 1.296
+    },
+    {
+      "name": "Vulkan INT8 GEMV (8192x8192, M=1)",
+      "ai_ops_per_byte": 2.0,
+      "achieved_gops": 29.68,
+      "achieved_gbps": 14.85,
+      "latency_ms": 4.522
+    },
+    {
+      "name": "Vulkan INT8 DP4A (8192x8192, M=1)",
+      "ai_ops_per_byte": 2.0,
+      "achieved_gops": 32.86,
+      "achieved_gbps": 16.43,
+      "latency_ms": 4.085
+    }
+  ]
+}

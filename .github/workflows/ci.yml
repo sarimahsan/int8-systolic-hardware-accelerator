@@ -1,0 +1,63 @@
+name: RTL Lint, Dual-Sim Verification & Synthesis
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  lint-and-synth:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install EDA tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y iverilog verilator yosys
+
+      - name: Verilog-2001 compile check
+        run: |
+          iverilog -g2001 -Wall -s gemm_top -o /tmp/gemm_top_2001.vvp \
+            rtl/sram_dp.v rtl/skid_buf.v rtl/pe.v rtl/array.v \
+            rtl/epilogue_tables.v rtl/requant.v rtl/buffers.v \
+            rtl/controller.v rtl/top.v rtl/gemm_sequencer.v rtl/gemm_top.v
+
+      - name: Verilator strict lint
+        run: |
+          verilator --lint-only -Wall -Irtl --top-module gemm_top \
+            rtl/sram_dp.v rtl/skid_buf.v rtl/pe.v rtl/array.v \
+            rtl/epilogue_tables.v rtl/requant.v rtl/buffers.v \
+            rtl/controller.v rtl/top.v rtl/gemm_sequencer.v rtl/gemm_top.v
+
+      - name: Yosys Verilog-2001 synthesis check
+        run: |
+          yosys -q -p "read_verilog rtl/sram_dp.v rtl/skid_buf.v rtl/pe.v rtl/array.v rtl/epilogue_tables.v rtl/requant.v rtl/buffers.v rtl/controller.v rtl/top.v rtl/gemm_sequencer.v rtl/gemm_top.v; synth -top top"
+
+  cocotb-sim:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        sim: [icarus, verilator]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install simulator
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y iverilog verilator
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python test dependencies
+        run: |
+          pip install numpy pytest cocotb
+
+      - name: Run cocotb suite (${{ matrix.sim }})
+        env:
+          SIM: ${{ matrix.sim }}
+        run: |
+          pytest tb/ -v

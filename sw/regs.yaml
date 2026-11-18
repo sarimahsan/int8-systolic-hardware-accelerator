@@ -1,0 +1,113 @@
+# Single-source-of-truth CSR map for the INT8 Systolic Accelerator
+base_addr: 0x00000000
+registers:
+  - name: CTRL
+    offset: 0x00
+    access: RW
+    reset: 0x00000000
+    desc: "Control register: [0]START (W1P), [1]LOOP_ORDER (0:A-stat,1:B-stat), [2]W_INT4, [3]REQUANT_EN, [5:4]RND_MODE, [6]PER_CH_EN, [7]LUT_EN, [8]ASYM_EN, [9]PERF_SNAP (W1P), [10]PERF_CLR (W1P)"
+  - name: STATUS
+    offset: 0x04
+    access: RO
+    reset: 0x00000000
+    desc: "Status register: [0]BUSY, [1]READY, [2]DONE_STICKY, [3]ERR_CFG"
+  - name: IRQ_EN
+    offset: 0x08
+    access: RW
+    reset: 0x00000000
+    desc: "Interrupt enable: [0]IRQ_DONE_EN, [1]IRQ_ERR_EN"
+  - name: IRQ_STATUS
+    offset: 0x0C
+    access: W1C
+    reset: 0x00000000
+    desc: "Interrupt status (W1C): [0]IRQ_DONE, [1]IRQ_ERR"
+  - name: ERR_STATUS
+    offset: 0x10
+    access: W1C
+    reset: 0x00000000
+    desc: "Error flags (W1C): [0]K_ZERO, [1]K_OVER, [2]SHIFT_OVER, [3]SKIP_STALE, [4]BANK_OVF, [5]PARITY, [6]TIMEOUT"
+  - name: GEMM_M
+    offset: 0x14
+    access: RW
+    reset: 0x00000004
+    desc: "GEMM M dimension (rows of A and C)"
+  - name: GEMM_N
+    offset: 0x18
+    access: RW
+    reset: 0x00000004
+    desc: "GEMM N dimension (cols of B and C)"
+  - name: GEMM_K
+    offset: 0x1C
+    access: RW
+    reset: 0x00000004
+    desc: "GEMM K dimension (shared inner dim)"
+  - name: REQUANT_CFG
+    offset: 0x20
+    access: RW
+    reset: 0x00000001
+    desc: "Requant config: [15:0]MUL (signed), [21:16]SHIFT (0..47), [29:22]OUT_ZP (signed)"
+  - name: CLAMP_CFG
+    offset: 0x24
+    access: RW
+    reset: 0x00007F80
+    desc: "Clamp & asym ZP: [7:0]CLAMP_LO (signed, default -128), [15:8]CLAMP_HI (signed, default 127), [23:16]ZP_A, [31:24]ZP_B"
+  - name: ADDR_A_LO
+    offset: 0x28
+    access: RW
+    reset: 0x00000000
+    desc: "DMA base address for A matrix (lower 32 bits)"
+  - name: ADDR_B_LO
+    offset: 0x2C
+    access: RW
+    reset: 0x00000000
+    desc: "DMA base address for B matrix (lower 32 bits)"
+  - name: ADDR_C_LO
+    offset: 0x30
+    access: RW
+    reset: 0x00000000
+    desc: "DMA base address for C output matrix (lower 32 bits)"
+  - name: PERF_TOTAL_CYC
+    offset: 0x40
+    access: RO
+    reset: 0x00000000
+    desc: "Total active cycles (snapshot or live)"
+  - name: PERF_COMPUTE_CYC
+    offset: 0x44
+    access: RO
+    reset: 0x00000000
+    desc: "Array compute cycles"
+  - name: PERF_MEM_RD_CYC
+    offset: 0x48
+    access: RO
+    reset: 0x00000000
+    desc: "Memory read active cycles"
+  - name: PERF_MEM_WR_CYC
+    offset: 0x4C
+    access: RO
+    reset: 0x00000000
+    desc: "Memory write active cycles"
+  - name: PERF_STALL_CYC
+    offset: 0x50
+    access: RO
+    reset: 0x00000000
+    desc: "Memory read+write stall cycles"
+  - name: PERF_TILES_ISSUED
+    offset: 0x54
+    access: RO
+    reset: 0x00000000
+    desc: "Total tile commands issued by GEMM sequencer"
+  - name: PERF_LOADS_SKIPPED
+    offset: 0x58
+    access: RO
+    reset: 0x00000000
+    desc: "Tile operand loads skipped via A/B reuse"
+  - name: TRACE_CTRL
+    offset: 0x60
+    access: RW
+    reset: 0x00000000
+    desc: "Trace buffer read index [3:0] (circular 16-entry FSM+stall trace)"
+  - name: TRACE_DATA
+    offset: 0x64
+    access: RO
+    reset: 0x00000000
+    desc: "Trace entry at TRACE_CTRL: [0]busy, [1]mem_rd_req, [2]mem_wr_valid, [3]rd_stall, [4]wr_stall, [5]gemm_done, [31:16]cycle_lsb"
