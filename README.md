@@ -66,8 +66,14 @@ python3 sw/compile_gemm.py
 - [Compute & Memory](docs/walkthrough/01_compute_and_memory.md)
 - [Control & Numerics](docs/walkthrough/02_control_and_numerics.md)
 - [SoC, DFT, Software & Signoff](docs/walkthrough/03_soc_dft_sw_and_signoff.md)
+- [SKY130 Physical Metrics](docs/physical_metrics.md)
 - [Verification Matrix](docs/VERIFICATION.md)
 - [CSR Register Map](docs/CSR_MAP.md)
+
+## SKY130 ASIC Layout (`4×4`, `MAX_K=256`)
+OpenLane2 (`2.3.10`) `sky130_fd_sc_hd` RTL-to-GDSII layout (`1.87 × 1.88 mm`, `188,553` LVS-matched devices, `85.81 MHz` post-route Fmax, **DRC Passed**, **LVS Passed** — see [docs/physical_metrics.md](docs/physical_metrics.md)):
+
+![SKY130 4x4 Systolic Array Layout](docs/diagrams/chip_4x4_sky130.jpg)
 
 ## License
 Licensed under the [Apache License 2.0](LICENSE).

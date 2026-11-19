@@ -11,6 +11,17 @@ cocotb_results.xml
 # OpenLane2 ASIC PnR run outputs (keep openlane/config_*.json tracked)
 openlane/runs/
 openlane/*/runs/
+*.gds
+*.gds.gz
+*.oas
+*.odb
+*.def
+*.spef
+*.sdf
+*.spice
+*.mag
+*.ext
+*.rdb
 
 # Python caches and virtual environments
 __pycache__/
