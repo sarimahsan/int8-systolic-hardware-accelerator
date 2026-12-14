@@ -81,8 +81,9 @@ This document records and explains the physical implementation metrics observed 
 |---|---|---|
 | **Magic DRC** | **Passed** | `0` physical design-rule violations. |
 | **Netgen LVS** | **Passed** | `Circuits match uniquely` (`188,553` devices, `187,721` nets). |
-| **Post-Route Fmax (`nom_tt_025C_1v80`)** | **`85.81 MHz`** (`11.65 ns` min period) | `-1.654 ns` setup WNS vs `10.0 ns` (`100 MHz`) target. |
-| **Post-Route Hold (`nom_tt_025C_1v80`)** | `-0.411 ns` WNS | `[hold in-reg]` I/O-boundary paths (`set_input_delay -min 0.5` vs `1.79–2.28 ns` clock tree latency). |
+| **Post-Route Fmax (`nom_tt_025C_1v80`, typical)** | **`85.81 MHz`** (`11.65 ns` min period) | `-1.654 ns` setup WNS, `-0.411 ns` hold WNS (`[hold in-reg]` I/O-boundary paths). |
+| **Post-Route Fmax (`nom_ss_100C_1v60`, slow)** | **`45.38 MHz`** (`22.03 ns` min period) | `-12.034 ns` setup WNS, `-0.478 ns` hold WNS (`2.980–3.843 ns` clock latency, `0.863 ns` skew). |
+| **Post-Route Fmax (`nom_ff_n40C_1v95`, fast)** | **`133.96 MHz`** (`7.47 ns` min period) | `0.000 ns` setup WNS (clean), `-0.279 ns` hold WNS (`1.272–1.607 ns` clock latency, `0.336 ns` skew). |
 | **Clock Latency / Skew (Post-Route)** | `1.795–2.284 ns` / `0.489 ns` (rise) | `1.664–2.064 ns` / `0.400 ns` (fall). |
 | **Antenna (`OpenROAD.CheckAntennas`)** | `352` pin / `258` net violations | Long wires requiring extra antenna diodes. |
 | **GDSII Outputs** | `56-magic-streamout/top.gds` (`461 MB`)<br>`57-klayout-streamout/top.klayout.gds` (`203 MB`) | Visualized in `docs/diagrams/chip_4x4_sky130.jpg`. |

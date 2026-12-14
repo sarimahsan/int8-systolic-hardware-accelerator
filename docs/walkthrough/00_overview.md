@@ -45,6 +45,6 @@ Standalone ASIC / DFT building blocks (ready for OpenLane / macro integration):
 
 | File | What It Covers |
 |---|---|
-| [01_compute_and_memory.md](file:///wsl.localhost/Ubuntu/home/syed_sarim_ahsan/projects/int8-systolic/docs/walkthrough/01_compute_and_memory.md) | `pe.v`, `array.v`, `sram_dp.v`, `buffers.v`, `skid_buf.v` |
-| [02_control_and_numerics.md](file:///wsl.localhost/Ubuntu/home/syed_sarim_ahsan/projects/int8-systolic/docs/walkthrough/02_control_and_numerics.md) | `controller.v`, `epilogue_tables.v`, `requant.v`, `gemm_sequencer.v`, `gemm_top.v`, `top.v` |
-| [03_soc_dft_sw_and_signoff.md](file:///wsl.localhost/Ubuntu/home/syed_sarim_ahsan/projects/int8-systolic/docs/walkthrough/03_soc_dft_sw_and_signoff.md) | `axi_lite_csr.v`, `axi_mem_adapter.v`, `soc_top.v`, `rst_sync.v`, `cdc_sync.v`, `clk_gate.v`, `mbist.v`, `sw/`, `openlane/`, `synth/`, `tb/` |
+| [01_compute_and_memory.md](01_compute_and_memory.md) | `pe.v`, `array.v`, `sram_dp.v`, `buffers.v`, `skid_buf.v` |
+| [02_control_and_numerics.md](02_control_and_numerics.md) | `controller.v`, `epilogue_tables.v`, `requant.v`, `gemm_sequencer.v`, `gemm_top.v`, `top.v` |
+| [03_soc_dft_sw_and_signoff.md](03_soc_dft_sw_and_signoff.md) | `axi_lite_csr.v`, `axi_mem_adapter.v`, `soc_top.v`, `rst_sync.v`, `cdc_sync.v`, `clk_gate.v`, `mbist.v`, `sw/`, `openlane/`, `synth/`, `tb/` |

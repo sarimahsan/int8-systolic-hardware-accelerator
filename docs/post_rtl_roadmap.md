@@ -17,7 +17,7 @@ Once `rtl/` is hardened, stress-tested across Icarus + Verilator, and tagged `v1
 
 ## 2. Native GGUF `Q4_0` Group-32 Hardware Dequantizer
 - **Current state:** `w_int4_mode` unpacks raw signed 4-bit weights (`[-8, 7]`).
-- **Next step:** Add a `dequant_q4_group32.v` unit in front of `B` SRAMs that natively consumes **GGUF `block_q4_0`** (`18` bytes = `FP16` scale + `16` packed `INT4` bytes per `32` weights) — matching `D:\vulkan-llm-decode\shaders\bench\gemv_q4_0.comp` 1:1 so the exact same `.gguf` weights run on both GPU software and custom RTL.
+- **Next step:** Add a `dequant_q4_group32.v` unit in front of `B` SRAMs that natively consumes **GGUF `block_q4_0`** (`18` bytes = `FP16` scale + `16` packed `INT4` bytes per `32` weights) — matching `vulkan-llm-decode\shaders\bench\gemv_q4_0.comp` 1:1 so the exact same `.gguf` weights run on both GPU software and custom RTL.
 
 ---
 

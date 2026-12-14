@@ -39,8 +39,8 @@ Each `[M, 896] x [896, N]` layer executes `N / N_ARR` independent column strips:
    - Increasing batch size from `M = 1` to `M = 4` (on `4x4`) or `M = 8` (on `8x8`) reuses each loaded weight column across `4` or `8` tokens, raising Arithmetic Intensity from **`1.00 -> 3.99` (`4x4`)** and **`1.00 -> 7.96` (`8x8`) OPs/Byte**, and multiplying achieved throughput by **4.0×** (`5.93 -> 23.72 OP/cyc`) and **8.0×** (`11.10 -> 88.84 OP/cyc` at `BW=16`).
    - Note that `4x4` at `M = 8` (`2` `M`-tiles) still reloads `B` per `M`-tile (`AI` stays `3.99`), showing why tiling `M <= N_ARR` without weight-stationary/SRAM weight caching caps reuse at `N_ARR`.
 
-## 4. Hardware vs. Software Comparison (`D:\vulkan-llm-decode`)
-From `D:\vulkan-llm-decode\README.md` (Intel UHD Graphics Xe-LP, Vulkan 1.4, `18.44 GB/s` streaming DRAM roofline / `16.28 GB/s` GEMV saturation baseline):
+## 4. Hardware vs. Software Comparison (`vulkan-llm-decode`)
+From `vulkan-llm-decode\README.md` (Intel UHD Graphics Xe-LP, Vulkan 1.4, `18.44 GB/s` streaming DRAM roofline / `16.28 GB/s` GEMV saturation baseline):
 
 | Implementation | Workload (`M = 1`) | Latency | Achieved BW | % BW Roofline | Throughput | AI (OP/Byte) |
 |---|---|---:|---:|---:|---:|---:|

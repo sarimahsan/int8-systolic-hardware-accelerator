@@ -48,7 +48,7 @@ This document summarizes the measured **Before** vs. **After** synthesis, timing
 
 ---
 
-## 4. Hardware vs. Vulkan iGPU (`D:\vulkan-llm-decode`)
+## 4. Hardware vs. Vulkan iGPU (`vulkan-llm-decode`)
 
 | Platform / Mode | Workload | Effective BW | % BW Roofline | Throughput | AI (OP/Byte) |
 |---|---|---:|---:|---:|---:|

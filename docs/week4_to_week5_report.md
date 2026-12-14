@@ -62,11 +62,11 @@ Before running the Week 5 roofline comparison, we fixed four issues that would h
 
 ---
 
-## 3. Week 5: RTL Decode Sweep vs. Vulkan iGPU (`D:\vulkan-llm-decode`)
+## 3. Week 5: RTL Decode Sweep vs. Vulkan iGPU (`vulkan-llm-decode`)
 
 ### What We Measured
 - **Hardware ([analysis/hw_bench.py](../analysis/hw_bench.py), [analysis/bench_sim.py](../analysis/bench_sim.py)):** Simulated `K = 896` (Qwen2.5-0.5B `hidden_size`) on `top.v` across `4x4` and `8x8` arrays, `BW = 8, 16` B/cycle, and batch sizes `M = 1, 2, 4, 8` ([analysis/hw_results.json](../analysis/hw_results.json)).
-- **Software (`D:\vulkan-llm-decode\README.md`):** Extracted measured Vulkan 1.4 INT8 GEMV and DP4A results on **Intel(R) UHD Graphics (Xe-LP)** against its **`18.44 GB/s`** streaming DRAM roofline (`16.28 GB/s` GEMV saturation ceiling) into [analysis/sw_baselines.json](../analysis/sw_baselines.json).
+- **Software (`vulkan-llm-decode\README.md`):** Extracted measured Vulkan 1.4 INT8 GEMV and DP4A results on **Intel(R) UHD Graphics (Xe-LP)** against its **`18.44 GB/s`** streaming DRAM roofline (`16.28 GB/s` GEMV saturation ceiling) into [analysis/sw_baselines.json](../analysis/sw_baselines.json).
 - **Plots ([analysis/roofline.py](../analysis/roofline.py)):** Generated [analysis/roofline.png](../analysis/roofline.png) and [analysis/utilization.png](../analysis/utilization.png).
 
 ### Hardware RTL Results (`K = 896` strip, `requant_en = 1`)
