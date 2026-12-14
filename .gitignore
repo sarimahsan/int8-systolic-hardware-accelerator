@@ -49,3 +49,6 @@ synth/reports/*.log
 Thumbs.db
 .vscode/
 .idea/
+
+# Personal study / walkthrough notes (kept local only)
+docs/walkthrough/

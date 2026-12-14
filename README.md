@@ -64,7 +64,7 @@ int8-systolic/
 ├── synth/        # Yosys synthesis scripts, SDC constraints, formal equiv check
 ├── openlane/     # OpenLane2 SKY130 configs (4x4, 8x8, 16x16)
 ├── analysis/     # Roofline and hardware benchmark scripts/results
-└── docs/         # Walkthroughs, physical metrics, CSR map, verification matrix
+└── docs/         # Architecture, spec, physical metrics, CSR map, verification matrix
 ```
 
 ## Quickstart
@@ -106,10 +106,8 @@ python3 sw/compile_gemm.py
 ```
 
 ## Documentation
-- [Walkthrough Overview](docs/walkthrough/00_overview.md)
-- [Compute & Memory](docs/walkthrough/01_compute_and_memory.md)
-- [Control & Numerics](docs/walkthrough/02_control_and_numerics.md)
-- [SoC, DFT, Software & Signoff](docs/walkthrough/03_soc_dft_sw_and_signoff.md)
+- [Architecture](docs/architecture.md)
+- [Specification](docs/spec.md)
 - [SKY130 Physical Metrics](docs/physical_metrics.md)
 - [Before & After Results](docs/results_before_after.md)
 - [Verification Matrix](docs/VERIFICATION.md)
