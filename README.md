@@ -117,3 +117,6 @@ python3 sw/compile_gemm.py
 
 ## License
 Licensed under the [Apache License 2.0](LICENSE).
+
+## Author
+**Syed Sarim Ahsan** — [@sarimahsan](https://github.com/sarimahsan)
